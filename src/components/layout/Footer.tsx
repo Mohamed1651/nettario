@@ -1,0 +1,63 @@
+import { Link } from 'react-router-dom'
+
+export default function Footer() {
+  return (
+    <footer className="mt-auto border-t border-slate-200 bg-white">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="grid gap-8 sm:grid-cols-3">
+          <div>
+            <div className="flex items-center gap-2 text-base font-bold text-slate-900">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-xs text-white">
+                €
+              </span>
+              Nettario
+            </div>
+            <p className="mt-3 text-sm text-slate-500">
+              Free, fast, client-side financial calculators for people living and working across Europe.
+            </p>
+          </div>
+
+          <nav aria-label="Footer navigation">
+            <h2 className="text-sm font-semibold text-slate-900">Calculators</h2>
+            <ul className="mt-3 space-y-2 text-sm text-slate-500">
+              <li>
+                <Link to="/salary-calculator" className="hover:text-blue-700">
+                  Gross-to-Net Salary
+                </Link>
+              </li>
+              <li>
+                <Link to="/vat-calculator" className="hover:text-blue-700">
+                  VAT / Invoicing
+                </Link>
+              </li>
+              <li>
+                <Link to="/30-percent-ruling" className="hover:text-blue-700">
+                  Netherlands 30% Ruling
+                </Link>
+              </li>
+              <li>
+                <Link to="/beckham-law-spain" className="hover:text-blue-700">
+                  Spain Beckham Law
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="text-sm font-semibold text-slate-900">Disclaimer</h2>
+            <p className="mt-3 text-sm text-slate-500">
+              All results are simplified estimates for general information purposes only and do not
+              constitute tax, legal, or financial advice. Consult a qualified professional for your
+              specific situation.
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-8 border-t border-slate-100 pt-6 text-xs text-slate-400">
+          © {new Date().getFullYear()} Nettario. All calculations run locally in your browser — no data is
+          ever sent to a server.
+        </p>
+      </div>
+    </footer>
+  )
+}

@@ -1,0 +1,28 @@
+import { Route, Routes } from 'react-router-dom'
+import Header from './components/layout/Header'
+import Footer from './components/layout/Footer'
+import Home from './pages/Home'
+import SalaryCalculatorPage from './pages/SalaryCalculatorPage'
+import VatCalculatorPage from './pages/VatCalculatorPage'
+import ExpatRulingPage from './pages/ExpatRulingPage'
+import BeckhamLawPage from './pages/BeckhamLawPage'
+import NotFound from './pages/NotFound'
+
+function App() {
+  return (
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/salary-calculator" element={<SalaryCalculatorPage />} />
+        <Route path="/vat-calculator" element={<VatCalculatorPage />} />
+        <Route path="/30-percent-ruling" element={<ExpatRulingPage />} />
+        <Route path="/beckham-law-spain" element={<BeckhamLawPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <Footer />
+    </>
+  )
+}
+
+export default App

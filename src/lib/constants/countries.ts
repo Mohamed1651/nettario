@@ -1,0 +1,119 @@
+import type { CountryTaxConfig, TaxBracket, VatCountryRate } from '../calculations/types'
+
+/**
+ * Simplified salary/income-tax configuration for the gross-to-net calculator.
+ * Single filer, no children, no special credits/allowances or regional variation.
+ * Figures reflect 2026 tax-year brackets and contribution ceilings — indicative
+ * approximations only, not tax advice.
+ */
+export const SALARY_TAX_CONFIG: Record<'NL' | 'DE' | 'ES', CountryTaxConfig> = {
+  NL: {
+    code: 'NL',
+    name: 'Netherlands',
+    flag: '🇳🇱',
+    brackets: [
+      { upTo: 38883, rate: 0.3575 },
+      { upTo: 78426, rate: 0.3756 },
+      { upTo: Infinity, rate: 0.495 },
+    ],
+    socialSecurity: {
+      rate: 0,
+      label: 'National insurance (included in income tax rate)',
+    },
+    notes: [
+      'Dutch "Box 1" wage tax already bundles national insurance premiums into the rate shown, so no separate social security line is deducted.',
+      'Excludes general tax credit and labour tax credit (heffingskortingen), which typically raise real-world net pay above this estimate, especially for lower and middle incomes.',
+      'Excludes the mandatory health-insurance premium paid directly to your insurer (not a payroll deduction).',
+    ],
+  },
+  DE: {
+    code: 'DE',
+    name: 'Germany',
+    flag: '🇩🇪',
+    brackets: [
+      { upTo: 12348, rate: 0 },
+      { upTo: 17805, rate: 0.17 },
+      { upTo: 69879, rate: 0.3 },
+      { upTo: 277825, rate: 0.42 },
+      { upTo: Infinity, rate: 0.45 },
+    ],
+    socialSecurity: {
+      rate: 0.2115,
+      cap: 101400,
+      label: 'Social insurance (pension, unemployment, health, long-term care)',
+    },
+    notes: [
+      'Germany applies a smooth progressive formula (Einkommensteuertarif); this uses simplified flat-rate bands to approximate it.',
+      'Excludes church tax (8-9%, only if registered with a tax-collecting church) and the solidarity surcharge (now only applies to high incomes).',
+      'Social insurance contributions are capped at an annual earnings ceiling and use average nationwide health-fund rates. Pension/unemployment insurance actually has a higher ceiling than health/long-term-care insurance; this model blends both under one ceiling for simplicity.',
+    ],
+  },
+  ES: {
+    code: 'ES',
+    name: 'Spain',
+    flag: '🇪🇸',
+    brackets: [
+      { upTo: 12450, rate: 0.19 },
+      { upTo: 20200, rate: 0.24 },
+      { upTo: 35200, rate: 0.3 },
+      { upTo: 60000, rate: 0.37 },
+      { upTo: 300000, rate: 0.45 },
+      { upTo: Infinity, rate: 0.47 },
+    ],
+    socialSecurity: {
+      rate: 0.065,
+      cap: 61214,
+      label: 'Social security (Seguridad Social employee contribution)',
+    },
+    notes: [
+      'Spain\'s IRPF is split between national and regional scales that vary by autonomous community; this uses a representative blended national scale.',
+      'Excludes personal/family minimum allowances, which reduce the effective taxable base below what is modeled here.',
+      'Social security contributions are capped at an annual earnings ceiling. High earners above the ceiling also owe an additional solidarity contribution, not modeled here.',
+    ],
+  },
+}
+
+/**
+ * Spain's "Beckham Law" special impatriate regime: a flat rate schedule (24%
+ * up to €600,000, 47% above) applied in place of the normal progressive IRPF
+ * scale for qualifying incoming employees. Spanish social security still
+ * applies as normal — only the income tax treatment changes.
+ */
+export const BECKHAM_LAW_BRACKETS: TaxBracket[] = [
+  { upTo: 600000, rate: 0.24 },
+  { upTo: Infinity, rate: 0.47 },
+]
+
+/**
+ * Standard EU VAT rates (%). Reduced/zero rates for specific goods & services
+ * are not modeled — this calculator uses each country's standard rate.
+ */
+export const EU_VAT_RATES: VatCountryRate[] = [
+  { code: 'AT', name: 'Austria', rate: 20 },
+  { code: 'BE', name: 'Belgium', rate: 21 },
+  { code: 'BG', name: 'Bulgaria', rate: 20 },
+  { code: 'HR', name: 'Croatia', rate: 25 },
+  { code: 'CY', name: 'Cyprus', rate: 19 },
+  { code: 'CZ', name: 'Czech Republic', rate: 21 },
+  { code: 'DK', name: 'Denmark', rate: 25 },
+  { code: 'EE', name: 'Estonia', rate: 24 },
+  { code: 'FI', name: 'Finland', rate: 25.5 },
+  { code: 'FR', name: 'France', rate: 20 },
+  { code: 'DE', name: 'Germany', rate: 19 },
+  { code: 'GR', name: 'Greece', rate: 24 },
+  { code: 'HU', name: 'Hungary', rate: 27 },
+  { code: 'IE', name: 'Ireland', rate: 23 },
+  { code: 'IT', name: 'Italy', rate: 22 },
+  { code: 'LV', name: 'Latvia', rate: 21 },
+  { code: 'LT', name: 'Lithuania', rate: 21 },
+  { code: 'LU', name: 'Luxembourg', rate: 17 },
+  { code: 'MT', name: 'Malta', rate: 18 },
+  { code: 'NL', name: 'Netherlands', rate: 21 },
+  { code: 'PL', name: 'Poland', rate: 23 },
+  { code: 'PT', name: 'Portugal', rate: 23 },
+  { code: 'RO', name: 'Romania', rate: 21 },
+  { code: 'SK', name: 'Slovakia', rate: 23 },
+  { code: 'SI', name: 'Slovenia', rate: 22 },
+  { code: 'ES', name: 'Spain', rate: 21 },
+  { code: 'SE', name: 'Sweden', rate: 25 },
+]
