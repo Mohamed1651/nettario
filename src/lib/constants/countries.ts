@@ -84,6 +84,26 @@ export const BECKHAM_LAW_BRACKETS: TaxBracket[] = [
   { upTo: Infinity, rate: 0.47 },
 ]
 
+export interface Box3YearParams {
+  bankRate: number
+  otherAssetsRate: number
+  debtRate: number
+  exemptionPerPerson: number
+  taxRate: number
+}
+
+/**
+ * Dutch Box 3 (savings & investments) deemed-return parameters for 2026,
+ * confirmed by the Belastingdienst.
+ */
+export const BOX3_DEEMED_RETURN_PARAMS: Box3YearParams = {
+  bankRate: 0.0128,
+  otherAssetsRate: 0.06,
+  debtRate: 0.027,
+  exemptionPerPerson: 59357,
+  taxRate: 0.36,
+}
+
 /**
  * Standard EU VAT rates (%). Reduced/zero rates for specific goods & services
  * are not modeled — this calculator uses each country's standard rate.

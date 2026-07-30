@@ -13,11 +13,18 @@ const EXPAT_TAX_LINKS = [
   { to: '/beckham-law-spain', label: 'ES Beckham Law' },
 ]
 
-function ExpatTaxDropdown() {
+const INVESTMENT_LINKS = [{ to: '/box3-investment-tax', label: 'Box 3 Investment Tax' }]
+
+interface NavDropdownProps {
+  label: string
+  links: { to: string; label: string }[]
+}
+
+function NavDropdown({ label, links }: NavDropdownProps) {
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const location = useLocation()
-  const isActive = EXPAT_TAX_LINKS.some((link) => link.to === location.pathname)
+  const isActive = links.some((link) => link.to === location.pathname)
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -40,7 +47,7 @@ function ExpatTaxDropdown() {
           isActive ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`}
       >
-        Expat Tax
+        {label}
         <svg
           className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`}
           fill="none"
@@ -54,7 +61,7 @@ function ExpatTaxDropdown() {
 
       {open && (
         <div className="absolute left-0 top-full z-10 mt-1 w-48 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
-          {EXPAT_TAX_LINKS.map((link) => (
+          {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
@@ -102,7 +109,8 @@ export default function Header() {
               {link.label}
             </NavLink>
           ))}
-          <ExpatTaxDropdown />
+          <NavDropdown label="Expat Tax" links={EXPAT_TAX_LINKS} />
+          <NavDropdown label="Investment" links={INVESTMENT_LINKS} />
         </nav>
       </div>
 
