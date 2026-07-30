@@ -22,7 +22,6 @@ export function calculateBox3(inputs: Box3Inputs): Box3Result {
 
   const grossReturn =
     inputs.bankBalance * params.bankRate + otherAssets * params.otherAssetsRate - inputs.debt * params.debtRate
-
   const taxableProportion = wealthBase > 0 ? taxableBase / wealthBase : 0
   const taxableReturn = Math.max(0, grossReturn) * taxableProportion
   const taxDue = taxableReturn * params.taxRate

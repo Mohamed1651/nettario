@@ -44,34 +44,6 @@ const FAQ_ITEMS = [
   },
 ]
 
-function RentedToggle({ value, onChange }: { value: boolean; onChange: (value: boolean) => void }) {
-  return (
-    <div>
-      <span className="block text-sm font-medium text-slate-700">Property status</span>
-      <div className="mt-1.5 inline-flex rounded-lg border border-slate-300 bg-slate-50 p-1">
-        <button
-          type="button"
-          onClick={() => onChange(false)}
-          className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-            !value ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500'
-          }`}
-        >
-          Personal use
-        </button>
-        <button
-          type="button"
-          onClick={() => onChange(true)}
-          className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-            value ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500'
-          }`}
-        >
-          Rented out
-        </button>
-      </div>
-    </div>
-  )
-}
-
 function PartnerToggle({ value, onChange }: { value: boolean; onChange: (value: boolean) => void }) {
   return (
     <div>
