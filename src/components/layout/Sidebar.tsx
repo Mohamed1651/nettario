@@ -29,6 +29,11 @@ export default function Sidebar() {
               Spain Beckham Law
             </Link>
           </li>
+          <li>
+            <Link to="/box3-investment-tax" className="text-blue-700 hover:underline">
+              Box 3 Investment Tax
+            </Link>
+          </li>
         </ul>
       </div>
     </aside>

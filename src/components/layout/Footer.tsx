@@ -40,6 +40,11 @@ export default function Footer() {
                   Spain Beckham Law
                 </Link>
               </li>
+              <li>
+                <Link to="/box3-investment-tax" className="hover:text-blue-700">
+                  Box 3 Investment Tax
+                </Link>
+              </li>
             </ul>
           </nav>
 

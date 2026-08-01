@@ -31,6 +31,13 @@ const CALCULATORS = [
     description:
       'Estimate your tax saving under Spain\'s flat-rate regime for qualifying incoming employees.',
   },
+  {
+    to: '/box3-investment-tax',
+    icon: '📈',
+    title: 'Box 3 Investment Tax',
+    description:
+      'Estimate your 2026 Dutch wealth tax on savings, crypto, stocks, precious metals, and real estate.',
+  },
 ]
 
 export default function Home() {

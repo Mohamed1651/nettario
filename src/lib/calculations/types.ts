@@ -70,3 +70,27 @@ export interface BeckhamLawResult {
   annualTaxSaving: number
   monthlyTaxSaving: number
 }
+
+export interface Box3Inputs {
+  bankBalance: number
+  crypto: number
+  stocksBonds: number
+  preciousMetals: number
+  realEstateValue: number
+  debt: number
+  hasFiscalPartner: boolean
+}
+
+export interface Box3Result {
+  totalAssets: number
+  otherAssets: number
+  totalDebt: number
+  wealthBase: number
+  exemption: number
+  /** Total notional return before the exemption is applied. */
+  grossReturn: number
+  /** Portion of the return that is actually taxed, after the exemption. */
+  taxableReturn: number
+  taxDue: number
+  effectiveRate: number
+}
