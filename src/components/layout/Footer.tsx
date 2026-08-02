@@ -50,6 +50,11 @@ export default function Footer() {
                   Gift Tax (Schenkbelasting)
                 </Link>
               </li>
+              <li>
+                <Link to="/inheritance-tax-calculator" className="hover:text-blue-700">
+                  Inheritance Tax (Erfbelasting)
+                </Link>
+              </li>
             </ul>
           </nav>
 

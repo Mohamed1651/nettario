@@ -112,3 +112,19 @@ export interface GiftTaxResult {
   netAmount: number
   effectiveRate: number
 }
+
+export type InheritanceRelationship = 'partner' | 'child' | 'grandchild' | 'parent' | 'other' | 'anbi'
+
+export interface InheritanceTaxInputs {
+  inheritanceAmount: number
+  relationship: InheritanceRelationship
+}
+
+export interface InheritanceTaxResult {
+  inheritanceAmount: number
+  exemption: number
+  taxableAmount: number
+  taxDue: number
+  netAmount: number
+  effectiveRate: number
+}

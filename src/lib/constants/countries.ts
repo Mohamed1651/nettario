@@ -1,4 +1,10 @@
-import type { CountryTaxConfig, GiftRelationship, TaxBracket, VatCountryRate } from '../calculations/types'
+import type {
+  CountryTaxConfig,
+  GiftRelationship,
+  InheritanceRelationship,
+  TaxBracket,
+  VatCountryRate,
+} from '../calculations/types'
 
 /**
  * Simplified salary/income-tax configuration for the gross-to-net calculator.
@@ -104,6 +110,24 @@ export const BOX3_DEEMED_RETURN_PARAMS: Box3YearParams = {
   taxRate: 0.36,
 }
 
+/**
+ * Dutch schenk- and erfbelasting (gift and inheritance tax) share the same
+ * rate table by law: three relationship tiers, all split at the same
+ * €158,669 threshold for 2026.
+ */
+const SCHENK_ERF_RATE_TIER_I: TaxBracket[] = [
+  { upTo: 158669, rate: 0.1 },
+  { upTo: Infinity, rate: 0.2 },
+]
+const SCHENK_ERF_RATE_TIER_IA: TaxBracket[] = [
+  { upTo: 158669, rate: 0.18 },
+  { upTo: Infinity, rate: 0.36 },
+]
+const SCHENK_ERF_RATE_TIER_II: TaxBracket[] = [
+  { upTo: 158669, rate: 0.3 },
+  { upTo: Infinity, rate: 0.4 },
+]
+
 export interface GiftTaxTier {
   label: string
   annualExemption: number
@@ -118,43 +142,35 @@ export interface GiftTaxTier {
 export const GIFT_TAX_ONE_TIME_CHILD_EXEMPTION = 33129
 
 /**
- * Dutch schenkbelasting (gift tax) parameters for 2026. All relationship
- * tiers share the same €158,669 rate threshold; only the annual exemption
- * and the tax rates differ by relationship.
+ * Dutch schenkbelasting (gift tax) parameters for 2026. Only the annual
+ * exemption and the tax rates differ by relationship.
  */
 export const GIFT_TAX_TIERS: Record<GiftRelationship, GiftTaxTier> = {
-  child: {
-    label: 'Child',
-    annualExemption: 6908,
-    brackets: [
-      { upTo: 158669, rate: 0.1 },
-      { upTo: Infinity, rate: 0.2 },
-    ],
-  },
-  partner: {
-    label: 'Partner',
-    annualExemption: 2769,
-    brackets: [
-      { upTo: 158669, rate: 0.1 },
-      { upTo: Infinity, rate: 0.2 },
-    ],
-  },
-  grandchild: {
-    label: 'Grandchild',
-    annualExemption: 2769,
-    brackets: [
-      { upTo: 158669, rate: 0.18 },
-      { upTo: Infinity, rate: 0.36 },
-    ],
-  },
-  other: {
-    label: 'Other (siblings, friends, etc.)',
-    annualExemption: 2769,
-    brackets: [
-      { upTo: 158669, rate: 0.3 },
-      { upTo: Infinity, rate: 0.4 },
-    ],
-  },
+  child: { label: 'Child', annualExemption: 6908, brackets: SCHENK_ERF_RATE_TIER_I },
+  partner: { label: 'Partner', annualExemption: 2769, brackets: SCHENK_ERF_RATE_TIER_I },
+  grandchild: { label: 'Grandchild', annualExemption: 2769, brackets: SCHENK_ERF_RATE_TIER_IA },
+  other: { label: 'Other (siblings, friends, etc.)', annualExemption: 2769, brackets: SCHENK_ERF_RATE_TIER_II },
+}
+
+export interface InheritanceTaxTier {
+  label: string
+  exemption: number
+  brackets: TaxBracket[]
+}
+
+/**
+ * Dutch erfbelasting (inheritance tax) parameters for 2026. Exemptions are
+ * relationship-specific (parents get their own higher exemption despite
+ * being rate-grouped with "other"), while the rate tier follows the same
+ * three groups as gift tax. ANBI (recognized charities) are fully exempt.
+ */
+export const INHERITANCE_TAX_TIERS: Record<InheritanceRelationship, InheritanceTaxTier> = {
+  partner: { label: 'Partner', exemption: 828035, brackets: SCHENK_ERF_RATE_TIER_I },
+  child: { label: 'Child', exemption: 26230, brackets: SCHENK_ERF_RATE_TIER_I },
+  grandchild: { label: 'Grandchild', exemption: 26230, brackets: SCHENK_ERF_RATE_TIER_IA },
+  parent: { label: 'Parent', exemption: 62110, brackets: SCHENK_ERF_RATE_TIER_II },
+  other: { label: 'Other (siblings, friends, etc.)', exemption: 2769, brackets: SCHENK_ERF_RATE_TIER_II },
+  anbi: { label: 'Recognized charity (ANBI)', exemption: Infinity, brackets: SCHENK_ERF_RATE_TIER_II },
 }
 
 /**
