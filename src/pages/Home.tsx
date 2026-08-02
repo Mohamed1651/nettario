@@ -38,6 +38,13 @@ const CALCULATORS = [
     description:
       'Estimate your 2026 Dutch wealth tax on savings, crypto, stocks, precious metals, and real estate.',
   },
+  {
+    to: '/gift-tax-calculator',
+    icon: '🎁',
+    title: 'Gift Tax (Schenkbelasting)',
+    description:
+      'Estimate Dutch gift tax owed on a gift, based on your relationship to the giver and the 2026 exemptions.',
+  },
 ]
 
 export default function Home() {
@@ -52,7 +59,7 @@ export default function Home() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-            European financial calculators, done right
+            The Netherlands financial calculators, done right
           </h1>
           <p className="mt-4 text-lg text-slate-500">
             Salary, VAT, and expat tax estimates for the Netherlands, Germany, and Spain — calculated

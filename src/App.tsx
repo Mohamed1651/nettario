@@ -7,6 +7,7 @@ import VatCalculatorPage from './pages/VatCalculatorPage'
 import ExpatRulingPage from './pages/ExpatRulingPage'
 import BeckhamLawPage from './pages/BeckhamLawPage'
 import Box3Page from './pages/Box3Page'
+import GiftTaxPage from './pages/GiftTaxPage'
 import NotFound from './pages/NotFound'
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         <Route path="/30-percent-ruling" element={<ExpatRulingPage />} />
         <Route path="/beckham-law-spain" element={<BeckhamLawPage />} />
         <Route path="/box3-investment-tax" element={<Box3Page />} />
+        <Route path="/gift-tax-calculator" element={<GiftTaxPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

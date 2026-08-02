@@ -1,4 +1,4 @@
-import type { CountryTaxConfig, TaxBracket, VatCountryRate } from '../calculations/types'
+import type { CountryTaxConfig, GiftRelationship, TaxBracket, VatCountryRate } from '../calculations/types'
 
 /**
  * Simplified salary/income-tax configuration for the gross-to-net calculator.
@@ -102,6 +102,59 @@ export const BOX3_DEEMED_RETURN_PARAMS: Box3YearParams = {
   debtRate: 0.027,
   exemptionPerPerson: 59357,
   taxRate: 0.36,
+}
+
+export interface GiftTaxTier {
+  label: string
+  annualExemption: number
+  brackets: TaxBracket[]
+}
+
+/**
+ * One-time enhanced exemption for a gift from parent to child aged 18-40
+ * (2026 figure). Using it replaces that year's annual child exemption —
+ * it can only be claimed once per child, ever.
+ */
+export const GIFT_TAX_ONE_TIME_CHILD_EXEMPTION = 33129
+
+/**
+ * Dutch schenkbelasting (gift tax) parameters for 2026. All relationship
+ * tiers share the same €158,669 rate threshold; only the annual exemption
+ * and the tax rates differ by relationship.
+ */
+export const GIFT_TAX_TIERS: Record<GiftRelationship, GiftTaxTier> = {
+  child: {
+    label: 'Child',
+    annualExemption: 6908,
+    brackets: [
+      { upTo: 158669, rate: 0.1 },
+      { upTo: Infinity, rate: 0.2 },
+    ],
+  },
+  partner: {
+    label: 'Partner',
+    annualExemption: 2769,
+    brackets: [
+      { upTo: 158669, rate: 0.1 },
+      { upTo: Infinity, rate: 0.2 },
+    ],
+  },
+  grandchild: {
+    label: 'Grandchild',
+    annualExemption: 2769,
+    brackets: [
+      { upTo: 158669, rate: 0.18 },
+      { upTo: Infinity, rate: 0.36 },
+    ],
+  },
+  other: {
+    label: 'Other (siblings, friends, etc.)',
+    annualExemption: 2769,
+    brackets: [
+      { upTo: 158669, rate: 0.3 },
+      { upTo: Infinity, rate: 0.4 },
+    ],
+  },
 }
 
 /**
