@@ -16,6 +16,7 @@ const EXPAT_TAX_LINKS = [
 const WEALTH_LINKS = [
   { to: '/box3-investment-tax', label: 'Box 3 Investment Tax' },
   { to: '/gift-tax-calculator', label: 'Gift Tax (Schenkbelasting)' },
+  { to: '/inheritance-tax-calculator', label: 'Inheritance Tax (Erfbelasting)' },
 ]
 
 interface NavDropdownProps {

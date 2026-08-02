@@ -8,6 +8,7 @@ import ExpatRulingPage from './pages/ExpatRulingPage'
 import BeckhamLawPage from './pages/BeckhamLawPage'
 import Box3Page from './pages/Box3Page'
 import GiftTaxPage from './pages/GiftTaxPage'
+import InheritanceTaxPage from './pages/InheritanceTaxPage'
 import NotFound from './pages/NotFound'
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
         <Route path="/beckham-law-spain" element={<BeckhamLawPage />} />
         <Route path="/box3-investment-tax" element={<Box3Page />} />
         <Route path="/gift-tax-calculator" element={<GiftTaxPage />} />
+        <Route path="/inheritance-tax-calculator" element={<InheritanceTaxPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

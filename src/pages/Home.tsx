@@ -45,6 +45,13 @@ const CALCULATORS = [
     description:
       'Estimate Dutch gift tax owed on a gift, based on your relationship to the giver and the 2026 exemptions.',
   },
+  {
+    to: '/inheritance-tax-calculator',
+    icon: '🏛️',
+    title: 'Inheritance Tax (Erfbelasting)',
+    description:
+      'Estimate Dutch inheritance tax owed on an inheritance, based on your relationship to the deceased and the 2026 exemptions.',
+  },
 ]
 
 export default function Home() {

@@ -39,6 +39,11 @@ export default function Sidebar() {
               Gift Tax (Schenkbelasting)
             </Link>
           </li>
+          <li>
+            <Link to="/inheritance-tax-calculator" className="text-blue-700 hover:underline">
+              Inheritance Tax (Erfbelasting)
+            </Link>
+          </li>
         </ul>
       </div>
     </aside>
