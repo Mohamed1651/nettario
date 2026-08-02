@@ -34,6 +34,11 @@ export default function Sidebar() {
               Box 3 Investment Tax
             </Link>
           </li>
+          <li>
+            <Link to="/gift-tax-calculator" className="text-blue-700 hover:underline">
+              Gift Tax (Schenkbelasting)
+            </Link>
+          </li>
         </ul>
       </div>
     </aside>

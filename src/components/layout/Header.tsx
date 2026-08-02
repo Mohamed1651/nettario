@@ -13,7 +13,10 @@ const EXPAT_TAX_LINKS = [
   { to: '/beckham-law-spain', label: 'ES Beckham Law' },
 ]
 
-const INVESTMENT_LINKS = [{ to: '/box3-investment-tax', label: 'Box 3 Investment Tax' }]
+const WEALTH_LINKS = [
+  { to: '/box3-investment-tax', label: 'Box 3 Investment Tax' },
+  { to: '/gift-tax-calculator', label: 'Gift Tax (Schenkbelasting)' },
+]
 
 interface NavDropdownProps {
   label: string
@@ -110,7 +113,7 @@ export default function Header() {
             </NavLink>
           ))}
           <NavDropdown label="Expat Tax" links={EXPAT_TAX_LINKS} />
-          <NavDropdown label="Investment" links={INVESTMENT_LINKS} />
+          <NavDropdown label="Wealth & Gifts" links={WEALTH_LINKS} />
         </nav>
       </div>
 

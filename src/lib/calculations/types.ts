@@ -94,3 +94,21 @@ export interface Box3Result {
   taxDue: number
   effectiveRate: number
 }
+
+export type GiftRelationship = 'child' | 'partner' | 'grandchild' | 'other'
+
+export interface GiftTaxInputs {
+  giftAmount: number
+  relationship: GiftRelationship
+  /** Only meaningful when relationship is 'child' — swaps the annual exemption for the one-time enhanced amount. */
+  useOneTimeExemption: boolean
+}
+
+export interface GiftTaxResult {
+  giftAmount: number
+  exemption: number
+  taxableAmount: number
+  taxDue: number
+  netAmount: number
+  effectiveRate: number
+}

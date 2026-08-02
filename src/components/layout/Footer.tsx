@@ -45,6 +45,11 @@ export default function Footer() {
                   Box 3 Investment Tax
                 </Link>
               </li>
+              <li>
+                <Link to="/gift-tax-calculator" className="hover:text-blue-700">
+                  Gift Tax (Schenkbelasting)
+                </Link>
+              </li>
             </ul>
           </nav>
 
