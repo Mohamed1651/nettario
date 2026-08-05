@@ -128,3 +128,15 @@ export interface InheritanceTaxResult {
   netAmount: number
   effectiveRate: number
 }
+
+export interface ZorgtoeslagInputs {
+  income: number
+  hasPartner: boolean
+  assets: number
+}
+
+export interface ZorgtoeslagResult {
+  isEligible: boolean
+  annualAllowance: number;
+  monthlyAllowance: number;
+}

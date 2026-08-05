@@ -17,6 +17,7 @@ const WEALTH_LINKS = [
   { to: '/box3-investment-tax', label: 'Box 3 Investment Tax' },
   { to: '/gift-tax-calculator', label: 'Gift Tax (Schenkbelasting)' },
   { to: '/inheritance-tax-calculator', label: 'Inheritance Tax (Erfbelasting)' },
+  { to: '/healthcare-allowance-calculator', label: 'Healthcare Allowance (Zorgtoeslag)' },
 ]
 
 interface NavDropdownProps {

@@ -55,6 +55,11 @@ export default function Footer() {
                   Inheritance Tax (Erfbelasting)
                 </Link>
               </li>
+              <li>
+                <Link to="/healthcare-allowance-calculator" className="hover:text-blue-700">
+                  Healthcare Allowance (Zorgtoeslag)
+                </Link>
+              </li>
             </ul>
           </nav>
 

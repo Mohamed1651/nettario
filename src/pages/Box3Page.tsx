@@ -48,11 +48,11 @@ function PartnerToggle({ value, onChange }: { value: boolean; onChange: (value: 
   return (
     <div>
       <span className="block text-sm font-medium text-slate-700">Do you have a fiscal partner?</span>
-      <div className="mt-1.5 inline-flex rounded-lg border border-slate-300 bg-slate-50 p-1">
+      <div className="mt-1.5 flex w-full max-w-xs rounded-lg border border-slate-300 bg-slate-50 p-1">
         <button
           type="button"
           onClick={() => onChange(false)}
-          className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+          className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
             !value ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500'
           }`}
         >
@@ -61,7 +61,7 @@ function PartnerToggle({ value, onChange }: { value: boolean; onChange: (value: 
         <button
           type="button"
           onClick={() => onChange(true)}
-          className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+          className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
             value ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500'
           }`}
         >

@@ -44,6 +44,11 @@ export default function Sidebar() {
               Inheritance Tax (Erfbelasting)
             </Link>
           </li>
+          <li>
+            <Link to="/healthcare-allowance-calculator" className="text-blue-700 hover:underline">
+              Healthcare Allowance (Zorgtoeslag)
+            </Link>
+          </li>
         </ul>
       </div>
     </aside>
