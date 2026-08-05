@@ -52,6 +52,13 @@ const CALCULATORS = [
     description:
       'Estimate Dutch inheritance tax owed on an inheritance, based on your relationship to the deceased and the 2026 exemptions.',
   },
+  {
+    to: '/healthcare-allowance-calculator',
+    icon: '🏥',
+    title: 'Healthcare Allowance (Zorgtoeslag)',
+    description:
+      'Estimate your 2026 Dutch zorgtoeslag based on your income, assets, and whether you have a toeslagpartner.',
+  },
 ]
 
 export default function Home() {

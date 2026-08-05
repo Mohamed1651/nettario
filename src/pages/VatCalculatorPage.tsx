@@ -71,11 +71,11 @@ export default function VatCalculatorPage() {
           <div className="space-y-4">
             <div>
               <span className="block text-sm font-medium text-slate-700">I'm entering the</span>
-              <div className="mt-1.5 inline-flex rounded-lg border border-slate-300 bg-slate-50 p-1">
+              <div className="mt-1.5 flex w-full max-w-xs rounded-lg border border-slate-300 bg-slate-50 p-1">
                 <button
                   type="button"
                   onClick={() => setDirection('net-to-gross')}
-                  className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                  className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                     direction === 'net-to-gross' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500'
                   }`}
                 >
@@ -84,7 +84,7 @@ export default function VatCalculatorPage() {
                 <button
                   type="button"
                   onClick={() => setDirection('gross-to-net')}
-                  className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                  className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                     direction === 'gross-to-net' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500'
                   }`}
                 >

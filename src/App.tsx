@@ -10,6 +10,7 @@ import Box3Page from './pages/Box3Page'
 import GiftTaxPage from './pages/GiftTaxPage'
 import InheritanceTaxPage from './pages/InheritanceTaxPage'
 import NotFound from './pages/NotFound'
+import HealthCareAllowancePage from './pages/HealthCareAllowancePage'
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="/box3-investment-tax" element={<Box3Page />} />
         <Route path="/gift-tax-calculator" element={<GiftTaxPage />} />
         <Route path="/inheritance-tax-calculator" element={<InheritanceTaxPage />} />
+        <Route path="/healthcare-allowance-calculator" element={<HealthCareAllowancePage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

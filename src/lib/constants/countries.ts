@@ -206,3 +206,31 @@ export const EU_VAT_RATES: VatCountryRate[] = [
   { code: 'ES', name: 'Spain', rate: 21 },
   { code: 'SE', name: 'Sweden', rate: 25 },
 ]
+
+export interface ZorgtoeslagParams {
+  standardPremium: number
+  incomeCeiling: number
+  assetCeiling: number
+  maxAnnualAllowance: number
+  taperStartIncome: number
+  taperRate: number
+}
+
+export const ZORGTOESLAG_PARAMS : Record<"single" | "partner", ZorgtoeslagParams> = {
+  "single": {
+    standardPremium: 1964,
+    incomeCeiling: 40857,
+    assetCeiling: 1548,
+    maxAnnualAllowance: 1548,
+    taperStartIncome: 29736,
+    taperRate: 0.1373,
+},
+  "partner": {
+    standardPremium: 1964,
+    incomeCeiling: 51142,
+    assetCeiling: 184633,
+    maxAnnualAllowance: 2952,
+    taperStartIncome: 29736,
+    taperRate: 0.1373,
+  }
+}

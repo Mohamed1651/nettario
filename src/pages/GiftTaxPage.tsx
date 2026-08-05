@@ -94,11 +94,11 @@ export default function GiftTaxPage() {
             {inputs.relationship === 'child' && (
               <div>
                 <span className="block text-sm font-medium text-slate-700">Exemption to use</span>
-                <div className="mt-1.5 inline-flex rounded-lg border border-slate-300 bg-slate-50 p-1">
+                <div className="mt-1.5 flex w-full max-w-xs rounded-lg border border-slate-300 bg-slate-50 p-1">
                   <button
                     type="button"
                     onClick={() => updateField('useOneTimeExemption', false)}
-                    className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                    className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                       !inputs.useOneTimeExemption ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500'
                     }`}
                   >
@@ -107,7 +107,7 @@ export default function GiftTaxPage() {
                   <button
                     type="button"
                     onClick={() => updateField('useOneTimeExemption', true)}
-                    className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                    className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                       inputs.useOneTimeExemption ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500'
                     }`}
                   >
