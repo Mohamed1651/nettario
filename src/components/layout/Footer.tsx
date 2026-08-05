@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="mt-auto border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 sm:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2 text-base font-bold text-slate-900">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-xs text-white">
@@ -71,6 +71,32 @@ export default function Footer() {
               specific situation.
             </p>
           </div>
+
+          <nav aria-label="Company navigation">
+            <h2 className="text-sm font-semibold text-slate-900">Company</h2>
+            <ul className="mt-3 space-y-2 text-sm text-slate-500">
+              <li>
+                <Link to="/about" className="hover:text-blue-700">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-blue-700">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy-policy" className="hover:text-blue-700">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="hover:text-blue-700">
+                  Terms of Use
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
 
         <p className="mt-8 border-t border-slate-100 pt-6 text-xs text-slate-400">
