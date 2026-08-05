@@ -48,6 +48,16 @@ const FAQ_ITEMS = [
     answer:
       'This is a simplified single-inheritance estimate. It excludes the higher disability exemption for children (€78,671), the business-succession exemption (bedrijfsopvolgingsregeling) for inherited company shares, and the extra conditions unmarried cohabiting partners must meet to qualify for the full partner exemption.',
   },
+  {
+    question: 'How much inheritance tax do grandchildren pay?',
+    answer:
+      'Grandchildren get the same €26,230 exemption as children, but a higher tax rate: 18% up to €158,669 and 36% above that, rather than the 10%/20% that applies to children and partners.',
+  },
+  {
+    question: 'How much inheritance tax do siblings pay?',
+    answer:
+      'Siblings fall under the "other" category along with friends and unrelated heirs: a €2,769 exemption, then 30% tax up to €158,669 and 40% above that — the same rate tier as unrelated recipients, despite the family relationship.',
+  },
 ]
 
 export default function InheritanceTaxPage() {

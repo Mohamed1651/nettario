@@ -35,6 +35,11 @@ const FAQ_ITEMS = [
     answer:
       "This is a simplified estimate for single-person and two-person (partner) households. It doesn't model households with children, who get a higher aftoppingsgrens (€764.14 instead of €713.02), or the lower rent limit that applies to tenants under 21.",
   },
+  {
+    question: 'How much savings can I have and still get huurtoeslag?',
+    answer:
+      'For 2026, your assets can be at most €38,479 if you\'re single, or €76,958 combined with a toeslagpartner. Go one cent over that and you lose huurtoeslag entirely, regardless of how low your income or how high your rent is.',
+  },
 ]
 
 export default function HuurtoeslagPage() {
@@ -49,7 +54,7 @@ export default function HuurtoeslagPage() {
     <>
       <SEO
         title="Dutch Rent Allowance Calculator (Huurtoeslag 2026)"
-        description="Estimate your Dutch huurtoeslag (rent allowance) for 2026 based on your rent, income, assets, and whether you have a toeslagpartner."
+        description="Estimate your Dutch huurtoeslag (rent allowance) for 2026 based on your rent, income, and how much savings you can have and still qualify."
         path="/rent-allowance-calculator"
       />
 

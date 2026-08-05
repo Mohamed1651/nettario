@@ -28,19 +28,24 @@ const FAQ_ITEMS = [
       'Box 3 is the part of Dutch income tax that covers savings and investments (as opposed to Box 1 for wages and Box 2 for substantial business interests). Above a tax-free threshold, you pay 36% tax on a return calculated from your wealth.',
   },
   {
-    question: "What's changing in 2028?",
+    question: 'Does this include the proposed 2028 actual-return system?',
     answer:
-      "Currently (2026-2027) tax is based on a fixed, government-set notional return for each asset type, regardless of what you actually earned. From 2028, the proposed system taxes your actual return instead — real interest, rent, and both realized and unrealized value increases — minus a per-person tax-free return of €1,800.",
-  },
-  {
-    question: 'Is the 2028 system definitely happening?',
-    answer:
-      'The bill (Wet werkelijk rendement box 3) passed the Tweede Kamer (House of Representatives) in February 2026, but still needs Eerste Kamer approval and could change before taking effect. A reduction of the tax rate to 35% and a higher €1,900 exemption are both under discussion but not yet law — this calculator uses the 36% rate and €1,800 exemption as currently proposed.',
+      "No — this calculator models only the current 2026 deemed-return system. The 2028 reform (Wet werkelijk rendement box 3) passed the Tweede Kamer in February 2026 but still needs Eerste Kamer approval and could change before taking effect, so we're not modeling it as a settled comparison yet.",
   },
   {
     question: "What isn't modeled here?",
     answer:
-      "This is a simplified single-year estimate. It excludes the small debt threshold below which debts don't count, the leegwaarderatio valuation discount for rented property, the 2028 system's multi-year loss carry-forward, and optimal asset allocation between fiscal partners.",
+      "This is a simplified single-year (2026) estimate. It excludes the small debt threshold below which debts don't count, the leegwaarderatio valuation discount for rented property, and optimal asset allocation between fiscal partners.",
+  },
+  {
+    question: 'How is crypto taxed in Box 3?',
+    answer:
+      'Cryptocurrency counts as "other assets," the same category as stocks and secondary real estate — it is taxed at the 6% notional rate for 2026 regardless of whether you actually gained or lost money on it.',
+  },
+  {
+    question: 'Does having a fiscal partner change my Box 3 calculation?',
+    answer:
+      'Yes — a fiscal partner doubles your tax-free exemption to €118,714, and you can combine both partners\' assets and debts into one shared calculation. Toggle "Do you have a fiscal partner?" above to see the effect.',
   },
 ]
 
@@ -85,15 +90,15 @@ export default function Box3Page() {
   return (
     <>
       <SEO
-        title="Box 3 Investment Tax Calculator (2026-2028)"
-        description="Compare your Dutch Box 3 wealth tax under the current deemed-return system against the proposed 2028 actual-return system, across savings, crypto, stocks, precious metals, and real estate."
+        title="Box 3 Investment Tax Calculator (2026)"
+        description="Estimate your 2026 Dutch Box 3 wealth tax on savings, crypto, stocks, precious metals, and real estate under the deemed-return system."
         path="/box3-investment-tax"
       />
 
       <CalculatorLayout>
         <CalculatorCard
           title="Box 3 Investment Tax Calculator"
-          description="Compare your estimated Dutch wealth tax in 2026, 2027, and under the proposed 2028 actual-return system."
+          description="Estimate your 2026 Dutch wealth tax on savings and investments."
         >
           <div className="space-y-8">
             <div>
@@ -200,9 +205,8 @@ export default function Box3Page() {
           />
         </div>
         <Disclaimer>
-          Simplified estimate only, based on the officially confirmed 2026 rates and the currently proposed 2028
-          legislation — both the 2027 rates and the entire 2028 system can still change before they take effect.
-          Confirm your actual position with the Belastingdienst or a tax advisor.
+          Simplified estimate only, based on the officially confirmed 2026 Box 3 rates. Confirm your actual
+          position with the Belastingdienst or a tax advisor.
         </Disclaimer>
 
         <InfoSection title="How this calculation works">
