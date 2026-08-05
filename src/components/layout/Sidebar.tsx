@@ -49,6 +49,11 @@ export default function Sidebar() {
               Healthcare Allowance (Zorgtoeslag)
             </Link>
           </li>
+          <li>
+            <Link to="/rent-allowance-calculator" className="text-blue-700 hover:underline">
+              Rent Allowance (Huurtoeslag)
+            </Link>
+          </li>
         </ul>
       </div>
     </aside>

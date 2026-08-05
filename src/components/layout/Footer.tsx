@@ -60,6 +60,11 @@ export default function Footer() {
                   Healthcare Allowance (Zorgtoeslag)
                 </Link>
               </li>
+              <li>
+                <Link to="/rent-allowance-calculator" className="hover:text-blue-700">
+                  Rent Allowance (Huurtoeslag)
+                </Link>
+              </li>
             </ul>
           </nav>
 

@@ -48,6 +48,16 @@ const FAQ_ITEMS = [
     answer:
       'This is a simplified single-gift estimate. It excludes combining multiple gifts received within the same year from the same giver, and business-succession exemptions (bedrijfsopvolgingsregeling) for gifted company shares.',
   },
+  {
+    question: 'How much gift tax do grandchildren pay?',
+    answer:
+      'Grandchildren get the same €2,769 annual exemption as "other" recipients, but a lower tax rate: 18% up to €158,669 and 36% above that, rather than the 30%/40% that applies to siblings, friends, and unrelated recipients.',
+  },
+  {
+    question: 'How much gift tax do siblings or friends pay?',
+    answer:
+      'Gifts to siblings, friends, or anyone outside the immediate family fall under the "other" category: a €2,769 annual exemption, then 30% tax up to €158,669 and 40% above that — the highest rate tier in Dutch gift tax.',
+  },
 ]
 
 export default function GiftTaxPage() {
