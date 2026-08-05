@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
+import CookieConsentBanner from './components/layout/CookieConsentBanner'
 import Home from './pages/Home'
 import SalaryCalculatorPage from './pages/SalaryCalculatorPage'
 import VatCalculatorPage from './pages/VatCalculatorPage'
@@ -11,6 +12,10 @@ import GiftTaxPage from './pages/GiftTaxPage'
 import InheritanceTaxPage from './pages/InheritanceTaxPage'
 import NotFound from './pages/NotFound'
 import HealthCareAllowancePage from './pages/HealthCareAllowancePage'
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
+import TermsPage from './pages/TermsPage'
+import AboutPage from './pages/AboutPage'
+import ContactPage from './pages/ContactPage'
 
 function App() {
   return (
@@ -26,9 +31,14 @@ function App() {
         <Route path="/gift-tax-calculator" element={<GiftTaxPage />} />
         <Route path="/inheritance-tax-calculator" element={<InheritanceTaxPage />} />
         <Route path="/healthcare-allowance-calculator" element={<HealthCareAllowancePage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      <CookieConsentBanner />
     </>
   )
 }

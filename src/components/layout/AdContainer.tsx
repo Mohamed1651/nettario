@@ -15,6 +15,13 @@ const VARIANT_STYLES: Record<AdVariant, { dimensions: string; minHeight: string 
  * Visual placeholder for a Google AdSense slot. Swap the inner content for a real
  * <ins class="adsbygoogle"> unit (and load the adsbygoogle.js loader in index.html)
  * once an AdSense publisher ID is available.
+ *
+ * IMPORTANT: once real ad script loading is wired up here, gate it behind
+ * `useCookieConsent()` from `lib/hooks/useCookieConsent` — the adsbygoogle.js
+ * loader (and any personalized-ads request) must not run before the visitor
+ * has consented. Also enable Google's own EEA/UK consent message in the
+ * AdSense dashboard; this component's banner alone isn't sufficient for
+ * AdSense's consent requirements.
  */
 export default function AdContainer({ variant, className = '' }: AdContainerProps) {
   const { dimensions, minHeight } = VARIANT_STYLES[variant]

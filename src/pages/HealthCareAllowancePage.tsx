@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import CalculatorLayout from "../components/layout/CalculatorLayout";
 import SEO from "../components/layout/SEO";
 import CalculatorCard from "../components/ui/CalculatorCard";
