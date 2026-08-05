@@ -12,6 +12,7 @@ import GiftTaxPage from './pages/GiftTaxPage'
 import InheritanceTaxPage from './pages/InheritanceTaxPage'
 import NotFound from './pages/NotFound'
 import HealthCareAllowancePage from './pages/HealthCareAllowancePage'
+import HuurtoeslagPage from './pages/HuurtoeslagPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsPage from './pages/TermsPage'
 import AboutPage from './pages/AboutPage'
@@ -31,6 +32,7 @@ function App() {
         <Route path="/gift-tax-calculator" element={<GiftTaxPage />} />
         <Route path="/inheritance-tax-calculator" element={<InheritanceTaxPage />} />
         <Route path="/healthcare-allowance-calculator" element={<HealthCareAllowancePage />} />
+        <Route path="/rent-allowance-calculator" element={<HuurtoeslagPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/about" element={<AboutPage />} />

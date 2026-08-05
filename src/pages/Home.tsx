@@ -59,6 +59,13 @@ const CALCULATORS = [
     description:
       'Estimate your 2026 Dutch zorgtoeslag based on your income, assets, and whether you have a toeslagpartner.',
   },
+  {
+    to: '/rent-allowance-calculator',
+    icon: '🏠',
+    title: 'Rent Allowance (Huurtoeslag)',
+    description:
+      'Estimate your 2026 Dutch huurtoeslag based on your rent, income, assets, and whether you have a toeslagpartner.',
+  },
 ]
 
 export default function Home() {

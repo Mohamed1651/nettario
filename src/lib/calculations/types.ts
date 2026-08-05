@@ -140,3 +140,16 @@ export interface ZorgtoeslagResult {
   annualAllowance: number;
   monthlyAllowance: number;
 }
+
+export interface HuurtoeslagInputs {
+  rent: number
+  income: number
+  assets: number
+  hasPartner: boolean
+}
+
+export interface HuurtoeslagResult {
+  isEligible: boolean
+  annualAllowance: number
+  monthlyAllowance: number
+}

@@ -18,6 +18,7 @@ const WEALTH_LINKS = [
   { to: '/gift-tax-calculator', label: 'Gift Tax (Schenkbelasting)' },
   { to: '/inheritance-tax-calculator', label: 'Inheritance Tax (Erfbelasting)' },
   { to: '/healthcare-allowance-calculator', label: 'Healthcare Allowance (Zorgtoeslag)' },
+  { to: '/rent-allowance-calculator', label: 'Rent Allowance (Huurtoeslag)' },
 ]
 
 interface NavDropdownProps {

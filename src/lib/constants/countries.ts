@@ -220,7 +220,7 @@ export const ZORGTOESLAG_PARAMS : Record<"single" | "partner", ZorgtoeslagParams
   "single": {
     standardPremium: 1964,
     incomeCeiling: 40857,
-    assetCeiling: 1548,
+    assetCeiling: 146011,
     maxAnnualAllowance: 1548,
     taperStartIncome: 29736,
     taperRate: 0.1373,
@@ -233,4 +233,48 @@ export const ZORGTOESLAG_PARAMS : Record<"single" | "partner", ZorgtoeslagParams
     taperStartIncome: 29736,
     taperRate: 0.1373,
   }
+}
+
+export interface HuurtoeslagParams {
+  /** Fixed monthly own-contribution baseline (2026 reform replaced the old a-/b-factor formula with this flat figure). */
+  basishuur: number
+  /** Rent up to this monthly amount is reimbursed at 100% (above basishuur). */
+  kwaliteitskortingsgrens: number
+  /** Rent between the kwaliteitskortingsgrens and this amount is reimbursed at 65%. */
+  aftoppingsgrens: number
+  /** Rent above the aftoppingsgrens, up to this cap, is reimbursed at 40%. Rent above this is simply capped here. */
+  maxRent: number
+  assetCeiling: number
+  /** Income below this has no effect on the subsidy; the linear taper only applies above it. */
+  minimumIncome: number
+  /** Annual allowance reduction per euro of income above minimumIncome. */
+  taperRate: number
+}
+
+/**
+ * Dutch huurtoeslag (rent allowance) parameters for 2026. The pre-2026
+ * a-/b-factor formula was replaced this year with a fixed basishuur plus a
+ * linear income-dependent taper, applied on top of a three-tier rent-based
+ * subsidy (100% / 65% / 40%). Household size beyond single/partner (e.g.
+ * children raising the aftoppingsgrens to €764.14) is not modeled.
+ */
+export const HUURTOESLAG_PARAMS: Record<'single' | 'partner', HuurtoeslagParams> = {
+  single: {
+    basishuur: 202.52,
+    kwaliteitskortingsgrens: 498.2,
+    aftoppingsgrens: 713.02,
+    maxRent: 932.93,
+    assetCeiling: 38479,
+    minimumIncome: 23425,
+    taperRate: 0.27,
+  },
+  partner: {
+    basishuur: 200.71,
+    kwaliteitskortingsgrens: 498.2,
+    aftoppingsgrens: 713.02,
+    maxRent: 932.93,
+    assetCeiling: 76958,
+    minimumIncome: 31500,
+    taperRate: 0.22,
+  },
 }
